@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DreamTrip AI</title><style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:60px}
+body{margin:0;font-family:"Trebuchet MS",sans-serif;background:#e8f3f1;color:#12343b}
+[hidden]{display:none!important}
+h1,h2,h3{margin:0 0 10px}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:0 24px;height:60px;background:#12343b;color:#fff;box-shadow:0 2px 12px #0003}
+nav a{margin-left:20px;cursor:pointer;opacity:.85}
+nav a:hover{opacity:1;color:#f2a541}
+.screen{max-width:720px;margin:32px auto;padding:24px}
+.card,.day,dialog{background:#fff;border-radius:14px;border:1px solid #bdd8d3}
+.logo{font-size:90px}
+label{display:block;margin:10px 0}
+input:not([type=checkbox]){display:block;width:100%;padding:11px;margin-top:4px;border:1px solid #9fc4be;border-radius:8px}
+.chip{display:inline-block;margin:4px 10px 4px 0}
+button{padding:12px 22px;margin-top:12px;border:0;border-radius:8px;background:#f2a541;color:#12343b;font-weight:bold;cursor:pointer;transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-2px);box-shadow:0 6px 14px #0003}
+.ghost{background:transparent;color:#fff;border:2px solid #ffffffaa}
+.day{padding:18px;margin:16px 0}
+.bad{border:2px solid #c0392b}
+li{margin:12px 0}
+dialog{max-width:380px;padding:22px}
+.leg{margin:4px 0 4px 16px;padding:8px 14px;border-left:3px dashed #1f7a6d}
+.stop{padding:12px;background:#e8f3f1;border-radius:10px}
+#splash{position:fixed;inset:0;z-index:9;display:grid;place-content:center;text-align:center;background:#12343b;color:#fff;animation:bye .5s 2s forwards}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+#login{text-align:center}
+
+/* ===== Home: full-page sections, scroll to move ===== */
+#home.screen{max-width:none;margin:0;padding:0}
+.pane{min-height:calc(100vh - 60px);scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:48px 24px;text-align:center}
+.pane>*{max-width:1000px}
+.pane.hero{color:#fff;background:linear-gradient(160deg,#12343b,#1f7a6d 65%,#f2a541)}
+.pane.hero h1{font-size:clamp(32px,6vw,56px)}
+.pane.hero p{font-size:18px;opacity:.9;max-width:560px}
+.pane.dark{background:#12343b;color:#fff}
+.pane.light{background:#e8f3f1}
+.pane.white{background:#f8fcfb}
+.tag{display:inline-block;padding:4px 14px;border-radius:20px;background:#f2a54133;color:#f2a541;font-weight:bold;font-size:13px;letter-spacing:1px;margin-bottom:10px}
+.pane.light .tag,.pane.white .tag{color:#1f7a6d;background:#1f7a6d22}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;width:100%;margin-top:24px;text-align:left}
+.box{background:#fff;color:#12343b;padding:22px;border-radius:16px;border:1px solid #bdd8d3;box-shadow:0 4px 14px #12343b14;transition:transform .2s,box-shadow .2s}
+.box:hover{transform:translateY(-6px);box-shadow:0 12px 26px #12343b26}
+.box .ic{font-size:34px;display:block;margin-bottom:8px}
+.box b{display:block;font-size:17px;margin-bottom:6px}
+.box p{margin:0;font-size:14px;line-height:1.5}
+.pane.dark .box{background:#ffffff14;color:#fff;border-color:#ffffff30}
+.num{display:inline-grid;place-content:center;width:34px;height:34px;border-radius:50%;background:#f2a541;color:#12343b;font-weight:bold;margin-bottom:10px}
+.dests button{margin:6px 6px 0}
+.pane>*{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.pane.in>*{opacity:1;transform:none}
+#dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;gap:10px}
+#dots i{width:11px;height:11px;border-radius:50%;background:#12343b55;border:2px solid #fff;cursor:pointer;transition:.2s}
+#dots i.on{background:#f2a541;transform:scale(1.3)}
+.hint{margin-top:26px;font-size:14px;opacity:.85;animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+@media(max-width:600px){nav a{margin-left:12px;font-size:14px}#dots{right:6px}}
+</style></head><body>
+<div id="splash"><div class="logo">🧭</div><h1>DreamTrip AI</h1><p>Opening your travel planner…</p></div>
+
+<section id="login" class="screen card">
+  <h1>🧭 DreamTrip AI</h1><p>Enter your email to open the app</p>
+  <form id="loginForm"><input type="email" placeholder="you@gmail.com" required><button>Enter app</button></form>
+</section>
+
+<nav hidden><b>🧭 DreamTrip AI</b><span><a data-go="home">Home</a><a onclick="goAbout()">About</a><a data-go="evaluation">Evaluation</a></span></nav>
+
+<main id="home" class="screen" hidden>
+  <section class="pane hero">
+    <div class="logo">🧭✈️🏖️</div>
+    <h1>Dream it. Plan it. Explore.</h1>
+    <p>A smart travel planner that builds your day-wise trip within your budget and weather.</p>
+    <div>
+      <button data-go="form">Start to generate</button>
+      <button class="ghost" onclick="lastTrip()">My last trip</button>
+    </div>
+    <h3 style="margin-top:26px">Popular destinations</h3>
+    <div class="dests"><button onclick="quick('Mysuru')">Mysuru</button><button onclick="quick('Goa')">Goa</button><button onclick="quick('Ooty')">Ooty</button></div>
+    <div class="hint">⬇ Swipe up to know more</div>
+  </section>
+
+  <section class="pane light" id="features">
+    <span class="tag">FEATURES</span><h2>Everything for your trip</h2>
+    <div class="boxes">
+      <div class="box"><span class="ic">📅</span><b>Day-wise plan</b><p>3 places every day, spread out so each day feels different.</p></div>
+      <div class="box"><span class="ic">💰</span><b>Budget check</b><p>Full cost breakdown for stay, food, travel and tickets.</p></div>
+      <div class="box"><span class="ic">🌦️</span><b>Weather backup</b><p>Bad weather day? Indoor places are chosen automatically.</p></div>
+      <div class="box"><span class="ic">📍</span><b>Road distance</b><p>Real road km from place to place with Google Maps link.</p></div>
+    </div>
+  </section>
+
+  <section class="pane white" id="how">
+    <span class="tag">HOW IT WORKS</span><h2>Plan in 4 easy steps</h2>
+    <div class="boxes">
+      <div class="box"><span class="num">1</span><b>Enter details</b><p>Destination, dates, members and budget.</p></div>
+      <div class="box"><span class="num">2</span><b>Pick interests</b><p>Choose 2 or 3 like Nature, Temples or Food.</p></div>
+      <div class="box"><span class="num">3</span><b>Get your plan</b><p>Places, weather and distances are ready in seconds.</p></div>
+      <div class="box"><span class="num">4</span><b>Revise anytime</b><p>Change budget or members, or regenerate new places.</p></div>
+    </div>
+  </section>
+
+  <section class="pane dark" id="about">
+    <span class="tag">ABOUT</span><h2>About DreamTrip AI</h2>
+    <p style="max-width:620px;opacity:.9">An agentic travel planner that checks your budget, finds real places, measures road distance and adapts to the weather.</p>
+    <div class="boxes">
+      <div class="box"><span class="ic">🗺️</span><b>Google Places</b><p>Finds real tourist places near your destination.</p></div>
+      <div class="box"><span class="ic">🚗</span><b>Google Routes</b><p>Measures road distance between each stop.</p></div>
+      <div class="box"><span class="ic">⛅</span><b>Open-Meteo</b><p>Reads the daily forecast and switches to indoor places on bad days.</p></div>
+      <div class="box"><span class="ic">⚙️</span><b>FastAPI + JavaScript</b><p>Python backend with a simple, fast web interface.</p></div>
+    </div>
+  </section>
+
+  <section class="pane hero" id="cta">
+    <h2 style="font-size:clamp(28px,5vw,44px)">Ready for your next trip?</h2>
+    <p>Enter your destination and get a full plan now.</p>
+    <button data-go="form">Start to generate</button>
+  </section>
+  <div id="dots"></div>
+</main>
+
+<section id="evaluation" class="screen card" hidden><h2>Evaluation</h2><button onclick="evaluatePlans()">Run sample scenarios</button><div id="scores"></div></section>
+<section id="form" class="screen card" hidden>
+  <h2>Trip details</h2>
+  <form id="tripForm">
+    <label>Destination<input id="destination" required placeholder="Mysuru"></label>
+    <label>Start date<input id="start" type="date" required></label>
+    <label>End date<input id="end" type="date" required></label>
+    <label>Members<input id="members" type="number" min="1" value="2" required></label>
+    <label>Total budget (₹)<input id="budget" type="number" min="1" required></label>
+    <p>Pick 2 or 3 interests</p><div id="interests"></div>
+    <label class="chip"><input type="checkbox" id="demo"> Demo: rain on day 2</label>
+    <button>Generate plan</button>
+  </form>
+</section>
+<section id="result" class="screen" hidden></section>
+<dialog id="popup"><div id="popText"></div><button id="edit">Change budget</button></dialog>
+<script src="script.js"></script></body></html>

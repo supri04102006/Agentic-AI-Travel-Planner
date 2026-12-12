@@ -1,0 +1,17 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS",sans-serif;background:#e8f3f1;color:#12343b}
+[hidden]{display:none!important}
+nav{display:flex;justify-content:space-between;padding:16px 24px;background:#12343b;color:#fff}
+a{margin-left:18px;cursor:pointer}
+.screen{max-width:720px;margin:32px auto;padding:24px}
+.card,.day,dialog{background:#fff;border-radius:14px;border:1px solid #bdd8d3}
+.poster{text-align:center;color:#fff;padding:60px 24px;border-radius:20px;background:linear-gradient(160deg,#12343b,#1f7a6d 65%,#f2a541)}
+.logo{font-size:90px}
+label{display:block;margin:10px 0}
+input:not([type=checkbox]){display:block;width:100%;padding:11px;margin-top:4px;border:1px solid #9fc4be;border-radius:8px}
+.chip{display:inline-block;margin:4px 10px 4px 0}
+button{padding:12px 22px;margin-top:12px;border:0;border-radius:8px;background:#f2a541;color:#12343b;font-weight:bold;cursor:pointer}
+.day{padding:18px;margin:16px 0}
+.bad{border:2px solid #c0392b}
+li{margin:12px 0}
+dialog{max-width:380px;padding:22px}
